@@ -1,0 +1,467 @@
+# Flower Library: Project Plan
+
+## Goal
+A personal flower library that runs in the browser (HTML, CSS, and JavaScript only), where you catalogue flowers with their meanings and uses, as both a handy reference and something to show off.
+
+## Who it is for
+- **Primary user:** you, building and maintaining your own library.
+- **Audience:** friends and family, who look through it on your own screen. There is no separate view-only mode: anyone using the app can do everything you can.
+- No accounts and no sharing online.
+
+## Must-have features (version 1)
+1. **Add a flower entry that stays saved.** Each entry has: name, scientific name, language meanings, medicinal purposes, folk/lore meanings, color, and where it can be found. Only the name is required; every other field is optional. Entries are still there after closing and reopening the browser.
+2. **View your library as cards.** Every flower appears as a card, so the whole collection can be browsed at a glance.
+3. **Search and filter by typing a word.** Type a word like "rose", "love", or "sleep" into a search box and see only the flowers that match in the name or any other field (scientific name, meanings, medicinal purposes, lore, color, or location).
+
+## Nice-to-haves (version 2 and beyond)
+- Edit and delete entries
+- Photos for each flower
+- Pick from tags or categories instead of typing a word
+- Filter by color
+- Extra visual polish for showing off (theme, animations)
+
+## Out of scope (for now)
+- Photos in version 1
+- User accounts or logins
+- Sharing online
+- Anything beyond HTML, CSS, and JavaScript (no backend or database)
+
+# Flower Library: Roadmap
+
+Each milestone ends with something you can open in a browser (double-click `index.html`) and test.
+
+## Milestone 1: Add a flower and see its card
+The smallest version that works.
+
+- [x] A page with a text box for the flower name and an "Add" button
+- [x] Name is required: blank names are not accepted
+- [x] Each added flower appears as a card on the page
+- [x] Cards use a simple card style (border, spacing, shadow)
+
+**Test it:** Open the page, add "Rose" and "Lavender", and see two cards. Try adding a blank name and confirm nothing happens. Refreshing the page clears everything (saving comes later).
+
+## Milestone 2: Full flower details
+- [x] The form has all the other fields: scientific name, language meanings, medicinal purposes, folk/lore meanings, color, where it can be found
+- [x] Only the name is required; every other field is optional
+- [x] Each card shows the fields that were filled in and leaves out the empty ones
+
+**Test it:** Add one flower with every field filled in and one with only a name. Confirm the first card shows everything and the second card shows just the name.
+
+## Milestone 3: Entries stay saved
+- [x] Flowers are saved in the browser as you add them
+- [x] Saved flowers reappear as cards when the page is reopened
+
+**Test it:** Add three flowers, close the browser tab, reopen the page, and confirm all three cards are still there.
+
+## Milestone 4: Search and filter
+- [x] A search box above the cards
+- [x] Typing a word shows only the cards that match in the name or any other field
+- [x] Matching ignores capital letters ("Love" finds "love")
+- [x] Clearing the box shows all cards again
+- [x] A friendly message appears when nothing matches
+
+**Test it:** With several flowers saved, type "love" and confirm only flowers with that word in any field remain. Type a word that matches nothing and confirm the message appears. Clear the box and confirm every card returns.
+
+## After version 1
+Edit and delete entries, photos, tag picking, filter by color, and extra visual polish (see `plan.md`).
+:root {
+  --page: #e6ece3;
+  --card: #fbfcfa;
+  --ink: #1f2d25;
+  --muted: #5a6b60;
+  --line: #bccabb;
+  --accent: #6b3a5b;
+  --accent-ink: #ffffff;
+  --error: #9a2f2f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+/* Form */
+#add-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--muted);
+}
+
+.hint {
+  font-size: 0.9em;
+}
+
+input[type="text"],
+input[type="search"],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  padding: 0.65rem 1.1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #57304a;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+#form-message {
+  margin: 0;
+  color: var(--error);
+}
+
+/* Search */
+.search {
+  margin-top: 2.5rem;
+}
+
+#no-matches {
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+}
+
+/* Cards */
+.cards {
+  column-width: 16rem;
+  column-gap: 1.25rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  margin: 0 0 1.25rem;
+  break-inside: avoid;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--accent);
+  border-radius: 8px;
+  background: var(--card);
+  box-shadow: 0 2px 6px rgba(31, 45, 37, 0.12);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.scientific {
+  margin: 0.1rem 0 0;
+  color: var(--muted);
+  font-style: italic;
+  overflow-wrap: anywhere;
+}
+
+.card dl {
+  margin: 1rem 0 0;
+}
+
+.card dt {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card dt:first-child {
+  margin-top: 0;
+}
+
+.card dd {
+  margin: 0.1rem 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 34rem) {
+  #add-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+const form = document.getElementById("add-form");
+const nameInput = document.getElementById("flower-name");
+const message = document.getElementById("form-message");
+const list = document.getElementById("flower-list");
+const searchInput = document.getElementById("search");
+const noMatches = document.getElementById("no-matches");
+
+// Every optional field: where its value is stored, which input it comes
+// from, and the label shown on the card. Order here is the order on the card.
+const detailFields = [
+  { key: "color", inputId: "color", label: "Color" },
+  { key: "found", inputId: "found", label: "Where it can be found" },
+  { key: "languageMeanings", inputId: "language-meanings", label: "Language meanings" },
+  { key: "medicinal", inputId: "medicinal", label: "Medicinal purposes" },
+  { key: "lore", inputId: "lore", label: "Folk and lore meanings" },
+];
+
+const STORAGE_KEY = "flowerLibrary.flowers";
+
+// Read saved flowers from this browser. Returns an empty list if nothing
+// is saved yet, or if the saved data can't be read.
+function loadFlowers() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return [];
+
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed.filter(
+      (item) => item && typeof item.name === "string" && item.name !== ""
+    );
+  } catch (error) {
+    return [];
+  }
+}
+
+// Write the flowers to this browser. Returns false if saving failed.
+function saveFlowers() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(flowers));
+    return true;
+  } catch (error) {
+    return false;
+  }
+}
+
+const flowers = loadFlowers();
+
+// True if the typed word appears in the name or in any other field,
+// ignoring capital letters. An empty search matches every flower.
+function matchesSearch(flower, query) {
+  if (query === "") return true;
+
+  const searchable = [flower.name, flower.scientificName];
+  for (const field of detailFields) {
+    searchable.push(flower[field.key]);
+  }
+
+  return searchable.some((text) => text && text.toLowerCase().includes(query));
+}
+
+function renderFlowers() {
+  list.innerHTML = "";
+
+  const typed = searchInput.value.trim();
+  const query = typed.toLowerCase();
+  const visible = flowers.filter((flower) => matchesSearch(flower, query));
+
+  if (flowers.length > 0 && visible.length === 0) {
+    noMatches.textContent =
+      `No flowers match "${typed}". Try another word, or clear the search to see everything.`;
+    noMatches.hidden = false;
+  } else {
+    noMatches.hidden = true;
+  }
+
+  for (const flower of visible) {
+    const card = document.createElement("li");
+    card.className = "card";
+
+    const title = document.createElement("h2");
+    title.textContent = flower.name;
+    card.appendChild(title);
+
+    if (flower.scientificName) {
+      const scientific = document.createElement("p");
+      scientific.className = "scientific";
+      scientific.textContent = flower.scientificName;
+      card.appendChild(scientific);
+    }
+
+    const details = document.createElement("dl");
+    for (const field of detailFields) {
+      const value = flower[field.key];
+      if (!value) continue; // leave empty fields off the card
+
+      const term = document.createElement("dt");
+      term.textContent = field.label;
+
+      const description = document.createElement("dd");
+      description.textContent = value;
+
+      details.appendChild(term);
+      details.appendChild(description);
+    }
+    if (details.children.length > 0) {
+      card.appendChild(details);
+    }
+
+    list.appendChild(card);
+  }
+}
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const name = nameInput.value.trim();
+
+  if (name === "") {
+    message.textContent = "Enter a flower name to add it.";
+    nameInput.focus();
+    return;
+  }
+
+  message.textContent = "";
+
+  const flower = {
+    name,
+    scientificName: document.getElementById("scientific-name").value.trim(),
+  };
+  for (const field of detailFields) {
+    flower[field.key] = document.getElementById(field.inputId).value.trim();
+  }
+
+  flowers.push(flower);
+  searchInput.value = ""; // so the new card is always visible
+  renderFlowers();
+
+  if (!saveFlowers()) {
+    message.textContent =
+      "Added, but this browser wouldn't save it. It will be gone after a refresh.";
+  }
+
+  form.reset();
+  nameInput.focus();
+});
+
+searchInput.addEventListener("input", renderFlowers);
+
+// Show any flowers saved from earlier visits.
+renderFlowers();
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flower Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Flower Library</h1>
+
+    <form id="add-form" novalidate>
+      <div class="field wide">
+        <label for="flower-name">Flower name <span class="hint">(required)</span></label>
+        <input id="flower-name" type="text" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="scientific-name">Scientific name</label>
+        <input id="scientific-name" type="text" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="color">Color</label>
+        <input id="color" type="text" autocomplete="off">
+      </div>
+
+      <div class="field wide">
+        <label for="found">Where it can be found</label>
+        <input id="found" type="text" autocomplete="off">
+      </div>
+
+      <div class="field wide">
+        <label for="language-meanings">Language meanings</label>
+        <textarea id="language-meanings" rows="2"></textarea>
+      </div>
+
+      <div class="field wide">
+        <label for="medicinal">Medicinal purposes</label>
+        <textarea id="medicinal" rows="2"></textarea>
+      </div>
+
+      <div class="field wide">
+        <label for="lore">Folk and lore meanings</label>
+        <textarea id="lore" rows="2"></textarea>
+      </div>
+
+      <div class="actions wide">
+        <button type="submit">Add flower</button>
+        <p id="form-message" role="alert"></p>
+      </div>
+    </form>
+
+    <div class="search">
+      <label for="search">Search your flowers</label>
+      <input id="search" type="search" autocomplete="off" placeholder="Try a name, a meaning, or a color">
+    </div>
+
+    <p id="no-matches" role="status" hidden></p>
+
+    <ul id="flower-list" class="cards" aria-label="Your flowers"></ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
